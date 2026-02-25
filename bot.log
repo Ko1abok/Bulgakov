@@ -1,0 +1,244 @@
+2026-02-24 00:00:38,055 - root - INFO - Bot @MrKolabok_bot started!
+2026-02-24 00:00:38,056 - root - INFO - Bot starting up...
+2026-02-24 00:00:42,120 - utils.redis_client - ERROR - Failed to connect to Redis: Error 22 connecting to localhost:6379. 22.
+2026-02-24 00:00:42,388 - root - ERROR - Critical error: Error 22 connecting to localhost:6379. 22.
+Traceback (most recent call last):
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\redis\asyncio\connection.py", line 577, in connect
+    await self.retry.call_with_retry(
+        lambda: self._connect(), lambda error: self.disconnect()
+    )
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\redis\asyncio\retry.py", line 59, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\redis\asyncio\connection.py", line 922, in _connect
+    reader, writer = await asyncio.open_connection(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **self._connection_arguments()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\streams.py", line 48, in open_connection
+    transport, _ = await loop.create_connection(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        lambda: protocol, host, port, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 1173, in create_connection
+    raise exceptions[0]
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 1143, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 1042, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 726, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\windows_events.py", line 600, in finish_connect
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+ConnectionRefusedError: [WinError 1225] Удаленный компьютер отклонил это сетевое подключение
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Kolabok\Documents\python\main.py", line 114, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\Kolabok\Documents\python\main.py", line 106, in main
+    await dp.start_polling(bot)
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 595, in start_polling
+    await self.emit_startup(bot=bots[-1], **workflow_data)
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\aiogram\dispatcher\router.py", line 279, in emit_startup
+    await self.startup.trigger(*args, **kwargs)
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\aiogram\dispatcher\event\event.py", line 43, in trigger
+    await handler.call(*args, **kwargs)
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 43, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Kolabok\Documents\python\main.py", line 40, in on_startup
+    await redis_client.connect()
+  File "C:\Users\Kolabok\Documents\python\utils\redis_client.py", line 23, in connect
+    await self.client.ping()
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\redis\asyncio\client.py", line 513, in execute_command
+    conn = self.connection or await pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\redis\asyncio\connection.py", line 1375, in get_connection
+    await connection.connect()
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\redis\asyncio\connection.py", line 585, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 22 connecting to localhost:6379. 22.
+2026-02-26 02:37:50,383 - root - INFO - Bot @MrKolabok_bot started!
+2026-02-26 02:37:50,392 - root - INFO - Bot starting up...
+2026-02-26 02:37:54,466 - utils.redis_client - ERROR - Failed to connect to Redis: Error 22 connecting to localhost:6379. 22.
+2026-02-26 02:37:54,723 - root - ERROR - Critical error: Error 22 connecting to localhost:6379. 22.
+Traceback (most recent call last):
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\redis\asyncio\connection.py", line 577, in connect
+    await self.retry.call_with_retry(
+        lambda: self._connect(), lambda error: self.disconnect()
+    )
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\redis\asyncio\retry.py", line 59, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\redis\asyncio\connection.py", line 922, in _connect
+    reader, writer = await asyncio.open_connection(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **self._connection_arguments()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\streams.py", line 48, in open_connection
+    transport, _ = await loop.create_connection(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        lambda: protocol, host, port, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 1173, in create_connection
+    raise exceptions[0]
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 1143, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 1042, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 726, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\windows_events.py", line 600, in finish_connect
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+ConnectionRefusedError: [WinError 1225] Удаленный компьютер отклонил это сетевое подключение
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Kolabok\Documents\python\main.py", line 114, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\Kolabok\Documents\python\main.py", line 106, in main
+    await dp.start_polling(bot)
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 595, in start_polling
+    await self.emit_startup(bot=bots[-1], **workflow_data)
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\aiogram\dispatcher\router.py", line 279, in emit_startup
+    await self.startup.trigger(*args, **kwargs)
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\aiogram\dispatcher\event\event.py", line 43, in trigger
+    await handler.call(*args, **kwargs)
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 43, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Kolabok\Documents\python\main.py", line 40, in on_startup
+    await redis_client.connect()
+  File "C:\Users\Kolabok\Documents\python\utils\redis_client.py", line 23, in connect
+    await self.client.ping()
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\redis\asyncio\client.py", line 513, in execute_command
+    conn = self.connection or await pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\redis\asyncio\connection.py", line 1375, in get_connection
+    await connection.connect()
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\redis\asyncio\connection.py", line 585, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 22 connecting to localhost:6379. 22.
+2026-02-26 02:43:54,517 - root - INFO - Bot @MrKolabok_bot started!
+2026-02-26 02:43:54,517 - root - INFO - Bot starting up...
+2026-02-26 02:43:54,523 - utils.redis_client - INFO - Connected to Redis at localhost:6379
+2026-02-26 02:43:54,524 - root - INFO - Connected to Redis. Total users in DB: 0
+2026-02-26 02:43:54,524 - aiogram.dispatcher - INFO - Start polling
+2026-02-26 02:43:54,619 - aiogram.dispatcher - INFO - Run polling for bot @MrKolabok_bot id=8371268212 - 'Kolabaka'
+2026-02-26 02:44:16,340 - aiogram.event - INFO - Update id=307667538 is handled. Duration 1443 ms by bot id=8371268212
+2026-02-26 02:44:18,887 - aiogram.event - INFO - Update id=307667539 is handled. Duration 1228 ms by bot id=8371268212
+2026-02-26 02:44:21,755 - aiogram.event - INFO - Update id=307667540 is handled. Duration 101 ms by bot id=8371268212
+2026-02-26 02:44:25,172 - aiogram.event - INFO - Update id=307667541 is handled. Duration 541 ms by bot id=8371268212
+2026-02-26 02:44:27,804 - handlers.navigation - INFO - User 1369470484 opened games menu
+2026-02-26 02:44:28,513 - aiogram.event - INFO - Update id=307667542 is handled. Duration 715 ms by bot id=8371268212
+2026-02-26 02:44:31,585 - aiogram.event - INFO - Update id=307667543 is handled. Duration 510 ms by bot id=8371268212
+2026-02-26 02:44:36,295 - aiogram.event - INFO - Update id=307667544 is handled. Duration 510 ms by bot id=8371268212
+2026-02-26 02:44:42,849 - aiogram.event - INFO - Update id=307667545 is handled. Duration 1228 ms by bot id=8371268212
+2026-02-26 02:44:45,411 - aiogram.event - INFO - Update id=307667546 is handled. Duration 820 ms by bot id=8371268212
+2026-02-26 02:44:47,355 - aiogram.event - INFO - Update id=307667547 is handled. Duration 203 ms by bot id=8371268212
+2026-02-26 02:46:13,379 - aiogram.event - INFO - Update id=307667548 is handled. Duration 7 ms by bot id=8371268212
+2026-02-26 02:46:19,011 - aiogram.event - INFO - Update id=307667549 is handled. Duration 7 ms by bot id=8371268212
+2026-02-26 02:46:21,460 - aiogram.event - INFO - Update id=307667550 is handled. Duration 101 ms by bot id=8371268212
+2026-02-26 02:46:24,430 - aiogram.event - INFO - Update id=307667551 is handled. Duration 1638 ms by bot id=8371268212
+2026-02-26 02:46:25,966 - aiogram.event - INFO - Update id=307667552 is handled. Duration 409 ms by bot id=8371268212
+2026-02-26 02:46:29,857 - aiogram.event - INFO - Update id=307667553 is handled. Duration 511 ms by bot id=8371268212
+2026-02-26 02:46:32,724 - aiogram.event - INFO - Update id=307667554 is handled. Duration 511 ms by bot id=8371268212
+2026-02-26 02:46:33,862 - handlers.book - ERROR - Error in read_next_article: not enough values to unpack (expected 4, got 3)
+2026-02-26 02:46:33,954 - aiogram.event - INFO - Update id=307667555 is handled. Duration 94 ms by bot id=8371268212
+2026-02-26 02:46:37,741 - aiogram.event - INFO - Update id=307667556 is handled. Duration 408 ms by bot id=8371268212
+2026-02-26 02:46:40,305 - handlers.book - ERROR - Error in read_next_article: not enough values to unpack (expected 4, got 3)
+2026-02-26 02:46:41,121 - aiogram.event - INFO - Update id=307667557 is handled. Duration 817 ms by bot id=8371268212
+2026-02-26 02:47:43,191 - aiogram.event - INFO - Update id=307667558 is handled. Duration 118 ms by bot id=8371268212
+2026-02-26 02:47:48,501 - aiogram.event - INFO - Update id=307667559 is handled. Duration 102 ms by bot id=8371268212
+2026-02-26 02:47:51,060 - aiogram.event - INFO - Update id=307667560 is handled. Duration 204 ms by bot id=8371268212
+2026-02-26 02:47:57,205 - aiogram.event - INFO - Update id=307667561 is handled. Duration 409 ms by bot id=8371268212
+2026-02-26 02:48:07,444 - aiogram.event - INFO - Update id=307667562 is handled. Duration 442 ms by bot id=8371268212
+2026-02-26 02:49:12,155 - aiogram.dispatcher - INFO - Polling stopped
+2026-02-26 02:49:12,157 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-02-26 02:49:12,157 - aiogram.dispatcher - WARNING - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8371268212)
+2026-02-26 02:49:12,422 - aiogram.dispatcher - INFO - Polling stopped for bot @MrKolabok_bot id=8371268212 - 'Kolabaka'
+2026-02-26 02:49:12,424 - root - ERROR - Critical error: 'Redis' object has no attribute 'aclose'
+Traceback (most recent call last):
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 613, in start_polling
+    done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\tasks.py", line 432, in wait
+    return await _wait(fs, timeout, return_when, loop)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\tasks.py", line 521, in _wait
+    await waiter
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Kolabok\Documents\python\main.py", line 114, in <module>
+    print("\nBot stopped by user.")
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\Kolabok\Documents\python\main.py", line 106, in main
+    # Закрываем соединения
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 626, in start_polling
+    await self.emit_shutdown(bot=bots[-1], **workflow_data)
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\aiogram\dispatcher\router.py", line 292, in emit_shutdown
+    await self.shutdown.trigger(*args, **kwargs)
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\aiogram\dispatcher\event\event.py", line 43, in trigger
+    await handler.call(*args, **kwargs)
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 43, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\aiogram\fsm\middleware.py", line 113, in close
+    await self.storage.close()
+  File "C:\Users\Kolabok\AppData\Local\Programs\Python\Python314\Lib\site-packages\aiogram\fsm\storage\redis.py", line 81, in close
+    await self.redis.aclose(close_connection_pool=True)
+          ^^^^^^^^^^^^^^^^^
+AttributeError: 'Redis' object has no attribute 'aclose'. Did you mean: 'close'?
